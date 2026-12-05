@@ -507,7 +507,7 @@ if(SLEEF_ARCH_PPC64 AND SLEEF_ENABLE_VSX)
   string (REPLACE ";" " " CMAKE_REQUIRED_FLAGS "${FLAGS_ENABLE_VSX}")
   CHECK_C_SOURCE_COMPILES("
   #include <altivec.h>
-  #if !defined(__LITTLE_ENDIAN__) && !defined(_AIX)
+  #if !defined(__LITTLE_ENDIAN__) && !defined(_AIX) && !defined(__FreeBSD__)
     #error \"Only VSX(ISA2.07) little-endian mode and AIX is supported \"
   #endif
   int main() {
