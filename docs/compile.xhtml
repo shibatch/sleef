@@ -144,6 +144,33 @@ $ cmake --install build/
 <pre class="command">D:\sleef-3.X> winbuild-msvc -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="%CD%/install"
 </pre>
 
+<h3 id="windows-arm64">Windows ARM64</h3>
+
+<p>
+  Open an ARM64 Native Tools Command Prompt for Visual Studio with the
+  ARM64 C++ build tools, CMake and Ninja installed. Build the AdvSIMD
+  library with MSVC using the following commands. Manual ARM or NEON
+  preprocessor definitions are not required.
+</p>
+
+<pre class="command">cmake -S . -B build-arm64 -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="%CD%\install-arm64"
+cmake --build build-arm64 --parallel
+ctest --test-dir build-arm64 --output-on-failure
+cmake --install build-arm64
+</pre>
+
+<p>
+  For native ARM64 Clang, use a separate build directory and add
+  <code>-DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++</code>,
+  with Clang targeting <code>aarch64-pc-windows-msvc</code>.
+  For shared builds (<code>-DBUILD_SHARED_LIBS=ON</code>), add the
+  installation's <code>bin</code> directory to <code>PATH</code> before
+  running tests so that Windows can find <code>tlfloat.dll</code>.
+  SVE is disabled by default. On Windows ARM64 the bundled TLFloat
+  dependency uses portable arithmetic rather than its MSVC optimization
+  path, which requires the x64-only <code>_umul128</code> intrinsic.
+</p>
+
 
 <h3 id="cow">Compiling the library with Clang on Windows</h3>
 

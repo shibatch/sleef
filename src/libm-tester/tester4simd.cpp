@@ -793,6 +793,44 @@ extern "C" {
 int main2(int argc, char **argv) {
   bool success = true;
 
+#if defined(ENABLE_ADVSIMD) && !defined(USE_INLINE_HEADER)
+  {
+    const double d[] = { -0.0, 3.0, -2.0 };
+    const float f[] = { -0.0f, 3.0f, -2.0f, 4.0f };
+    const int32_t di[] = { 2, 0 }, fi[] = { 3, 0, 2, 1 };
+    double dout[2];
+    float fout[4];
+    vstoreu_v_p_vd(dout, vgather_vd_p_vi(d, vld1_s32(di)));
+    vstoreu_v_p_vf(fout, vgather_vf_p_vi2(f, vld1q_s32(fi)));
+    for (int i = 0; i < 2; i++)
+      success = (bit_cast<uint64_t>(dout[i]) == bit_cast<uint64_t>(d[di[i]])) && success;
+    for (int i = 0; i < 4; i++)
+      success = (bit_cast<uint32_t>(fout[i]) == bit_cast<uint32_t>(f[fi[i]])) && success;
+
+    vstoreu_v_p_vd(dout, vrev21_vd_vd(vloadu_vd_p(d)));
+    success = (dout[0] == 3.0 && bit_cast<uint64_t>(dout[1]) == UINT64_C(0x8000000000000000)) && success;
+
+    vstoreu_v_p_vd(dout, vposneg_vd_vd(vcast_vd_d(-0.0)));
+    for (int i = 0; i < 2; i++)
+      success = (bit_cast<uint64_t>(dout[i]) == (i % 2 == 0 ? UINT64_C(0x8000000000000000) : 0)) && success;
+    vstoreu_v_p_vd(dout, vnegpos_vd_vd(vcast_vd_d(-0.0)));
+    for (int i = 0; i < 2; i++)
+      success = (bit_cast<uint64_t>(dout[i]) == (i % 2 == 0 ? 0 : UINT64_C(0x8000000000000000))) && success;
+
+    vstoreu_v_p_vf(fout, vposneg_vf_vf(vcast_vf_f(-0.0f)));
+    for (int i = 0; i < 4; i++)
+      success = (bit_cast<uint32_t>(fout[i]) == (i % 2 == 0 ? UINT32_C(0x80000000) : 0)) && success;
+    vstoreu_v_p_vf(fout, vnegpos_vf_vf(vcast_vf_f(-0.0f)));
+    for (int i = 0; i < 4; i++)
+      success = (bit_cast<uint32_t>(fout[i]) == (i % 2 == 0 ? 0 : UINT32_C(0x80000000))) && success;
+
+    if (!success) {
+      cerr << "AdvSIMD gather, lane reversal or sign-mask test failed" << endl;
+      return EXIT_FAILURE;
+    }
+  }
+#endif
+
   // Tests if counting ulp numbers is correct
 
   check<tlfloat_quad>(+0.0, +0.0, DBL_MANT_DIG, SLEEF_DBL_DENORM_MIN, DBL_MAX,     0);

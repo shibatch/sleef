@@ -8,7 +8,13 @@ echo Run this batch file from Developer Command Prompt for VS 20XX
 exit /b 255
 )
 
-if "%CLANGINSTALLDIR%"=="" set CLANGINSTALLDIR=%VCINSTALLDIR%Tools\Llvm\x64
+if "%CLANGINSTALLDIR%"=="" (
+if /I "%VSCMD_ARG_HOST_ARCH%"=="arm64" (
+set CLANGINSTALLDIR=%VCINSTALLDIR%Tools\Llvm\ARM64
+) else (
+set CLANGINSTALLDIR=%VCINSTALLDIR%Tools\Llvm\x64
+)
+)
 
 if NOT exist "%CLANGINSTALLDIR%\bin\clang.exe" (
 echo Cannot find "%CLANGINSTALLDIR%\bin\clang.exe"
