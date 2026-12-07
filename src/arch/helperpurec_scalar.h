@@ -61,7 +61,7 @@
 //@#define ENABLE_FMA_SP
 
 #if CONFIG == 2 || CONFIG == 3
-#if defined(__AVX2__) || defined(__aarch64__) || defined(__powerpc64__) || defined(__zarch__) || defined(__riscv) || defined(__FP_FAST_FMA) || CONFIG == 3
+#if defined(__AVX2__) || defined(__aarch64__) || defined(_M_ARM64) || defined(__powerpc64__) || defined(__zarch__) || defined(__riscv) || defined(__FP_FAST_FMA) || CONFIG == 3
 #ifndef __FMA__
 #define __FMA__
 #endif
@@ -88,7 +88,7 @@
 #define ACCURATE_SQRT
 //@#define ACCURATE_SQRT
 
-#if defined(__aarch64__) || CONFIG == 3
+#if defined(__aarch64__) || defined(_M_ARM64) || CONFIG == 3
 #define FULL_FP_ROUNDING
 //@#define FULL_FP_ROUNDING
 #endif

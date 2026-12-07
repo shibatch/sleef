@@ -89,7 +89,10 @@ int main(int argc, char **argv) {
 
     char * vectorcc = "";
 
-    printf("#ifdef %s\n", architecture);
+    if (strcmp(architecture, "__ARM_NEON") == 0)
+      printf("#if defined(__ARM_NEON) || defined(_M_ARM64)\n");
+    else
+      printf("#ifdef %s\n", architecture);
 
     if (strcmp(vdoublename, "-") != 0) {
       if (strcmp(vdoublename, "double") != 0) {

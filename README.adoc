@@ -20,7 +20,7 @@ The following table summarizes currently supported OSes and compilers.
 |        2+|Linux            4+|Windows                              2+|Mac
 |          |gcc      |llvm     |MSVC     |Clang    |MinGW    |Cygwin   |Clang    |GCC
 |x86_64    |&#x2714; |&#x2714; |&#x2714; |&#x2714; |&#x2714; |&#x2753; |&#x2714; |&#x2753;
-|AArch64   |&#x2714; |&#x2714; |&#x274c; |&#x274c; |&#x274c; |&#x274c; |&#x2714; |&#x2753;
+|AArch64   |&#x2714; |&#x2714; |&#x2753; |&#x2753; |&#x274c; |&#x274c; |&#x2714; |&#x2753;
 |=== 
 
 &#x2714; : Tested on CI, &#x2753; : Not tested, &#x274c; : Not supported
@@ -106,6 +106,30 @@ ctest -j `nproc`
 
 For more detailed build instructions please refer to
 https://sleef.org/compile.xhtml#preliminaries[our web page].
+
+=== Windows ARM64
+
+Use an ARM64 Native Tools Command Prompt for Visual Studio with the ARM64
+C++ build tools, CMake and Ninja installed. Both MSVC and native ARM64 Clang
+can build the AdvSIMD library. For example, with MSVC:
+
+....
+cmake -S . -B build-arm64 -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="%CD%\install-arm64"
+cmake --build build-arm64 --parallel
+ctest --test-dir build-arm64 --output-on-failure
+cmake --install build-arm64
+....
+
+To use Clang, configure a separate build directory and pass
+`-DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++`, using a Clang installation
+that targets `aarch64-pc-windows-msvc`.
+For shared builds (`-DBUILD_SHARED_LIBS=ON`), add the installation's `bin`
+directory to `PATH` before running tests so that Windows can find `tlfloat.dll`.
+No manual ARM or NEON preprocessor definitions are required.
+SVE remains disabled by default.
+On Windows ARM64, the bundled TLFloat dependency uses its portable arithmetic
+implementation because its MSVC optimization path requires the x64-only
+`_umul128` intrinsic.
 
 == How to cross-compile SLEEF
 
