@@ -288,7 +288,6 @@ int main(int argc, char **argv)
     mpfr_pow(am[i], a[i], frb, GMP_RNDN);
     mpfr_set_d(frb, PADD, GMP_RNDN);
     mpfr_pow(aa[i], a[i], frb, GMP_RNDN);
-    mpfr_clears(a[i], v[i], am[i], aa[i], NULL);
   }
 
   double best = 1e+100, bestsum = 1e+100, bestworstx;
@@ -369,6 +368,8 @@ int main(int argc, char **argv)
     free(s);
   }
   printf("\nPhase 2 : max error = %g ULP at %g\n", best, bestworstx);
+
+  for(i=0;i<Q;i++) mpfr_clears(a[i], v[i], am[i], aa[i], NULL);
 
   exit(0);
 }
