@@ -2590,10 +2590,40 @@ static CONST df2 gammafk(vfloat a) {
   return df2setab_df2_vf2_vf2(clc, dfdiv_vf2_vf2_vf2(clln, clld));
 }
 
+static INLINE CONST vfloat expk2f_mul(vfloat2 d, vfloat2 b) {
+  vopmask olo = vlt_vo_vf_vf(vf2getx_vf_vf2(d), vcast_vf_f(-174.0f));
+  vopmask ohi = vgt_vo_vf_vf(vf2getx_vf_vf2(d), vcast_vf_f(+174.0f));
+  vfloat u = vmul_vf_vf_vf(vadd_vf_vf_vf(vf2getx_vf_vf2(d), vf2gety_vf_vf2(d)), vcast_vf_f(R_LN2f));
+  u = vsel_vf_vo_vf_vf(vor_vo_vo_vo(olo, ohi), vcast_vf_f(0), u);
+  vint2 q = vrint_vi2_vf(u);
+  vfloat2 s, t, y;
+
+  s = dfadd2_vf2_vf2_vf(d, vmul_vf_vf_vf(vcast_vf_vi2(q), vcast_vf_f(-L2Uf)));
+  s = dfadd2_vf2_vf2_vf(s, vmul_vf_vf_vf(vcast_vf_vi2(q), vcast_vf_f(-L2Lf)));
+
+  u = vcast_vf_f(+0.1980960224e-3f);
+  u = vmla_vf_vf_vf_vf(u, vf2getx_vf_vf2(s), vcast_vf_f(+0.1394256484e-2f));
+  u = vmla_vf_vf_vf_vf(u, vf2getx_vf_vf2(s), vcast_vf_f(+0.8333456703e-2f));
+  u = vmla_vf_vf_vf_vf(u, vf2getx_vf_vf2(s), vcast_vf_f(+0.4166637361e-1f));
+
+  t = dfadd2_vf2_vf2_vf(dfmul_vf2_vf2_vf(s, u), vcast_vf_f(+0.166666659414234244790680580464e+0f));
+  t = dfadd2_vf2_vf2_vf(dfmul_vf2_vf2_vf2(s, t), vcast_vf_f(0.5));
+  t = dfadd2_vf2_vf2_vf2(s, dfmul_vf2_vf2_vf2(dfsqu_vf2_vf2(s), t));
+
+  t = dfadd_vf2_vf_vf2(vcast_vf_f(1), t);
+
+  y = dfmul_vf2_vf2_vf2(t, b);
+  vfloat r = vldexp2_vf_vf_vi2(vadd_vf_vf_vf(vf2getx_vf_vf2(y), vf2gety_vf_vf2(y)), q);
+
+  r = vsel_vf_vo_vf_vf(olo, vmulsign_vf_vf_vf(vcast_vf_f(0.0f), vf2getx_vf_vf2(b)), r);
+  r = vsel_vf_vo_vf_vf(ohi, vmulsign_vf_vf_vf(vcast_vf_f(SLEEF_INFINITYf), vf2getx_vf_vf2(b)), r);
+
+  return r;
+}
+
 EXPORT CONST vfloat xtgammaf_u1(vfloat a) {
   df2 d = gammafk(a);
-  vfloat2 y = dfmul_vf2_vf2_vf2(expk2f(df2geta_vf2_df2(d)), df2getb_vf2_df2(d));
-  vfloat r = vadd_vf_vf_vf(vf2getx_vf_vf2(y), vf2gety_vf_vf2(y));
+  vfloat r = expk2f_mul(df2geta_vf2_df2(d), df2getb_vf2_df2(d));
   vopmask o;
 
   o = vor_vo_vo_vo(vor_vo_vo_vo(veq_vo_vf_vf(a, vcast_vf_f(-SLEEF_INFINITYf)),
