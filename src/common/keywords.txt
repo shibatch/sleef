@@ -92,6 +92,7 @@ disetdi_di_vd_vi
 expk
 expk2
 expk2f
+expk2f_mul
 expk3f
 expkf
 expm1fk

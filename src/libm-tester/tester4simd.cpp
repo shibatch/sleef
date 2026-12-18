@@ -2311,8 +2311,21 @@ int main2(int argc, char **argv) {
 				-5000, 5000, 1.1, 1.0, false) && success;
 
     cout << "tgammaf_u1" << endl;
+    static const float af_tgamma[] = {
+      -0x1.17fffep+5f, // -35 + 2^-18 (0xc20bffff)
+      -0x1.1ffffep+5f, // -36 + 2^-18 (0xc20fffff)
+      -0x1.2ffffep+5f, // -38 + 2^-18 (0xc217ffff, #715)
+      -0x1.300002p+5f, // -38 - 2^-18 (0xc2180001)
+      -0x1.37fffep+5f, // -39 + 2^-18 (0xc21bffff)
+      -0x1.3ffffep+5f, // -40 + 2^-18 (0xc21fffff)
+      -0x1.47fffep+5f, // -41 + 2^-18 (0xc223ffff)
+      -0x1.4ffffep+5f, // -42 + 2^-18 (0xc227ffff)
+      -60.5f, -61.5f, -8388607.5f,
+    };
     success = check_f_f<double>("tgammaf_u1", xtgammaf_u1, tlfloat_tgamma,
 				af2, sizeof(af2)/sizeof(af2[0]), 1.0, true) && success;
+    success = check_f_f<double>("tgammaf_u1", xtgammaf_u1, tlfloat_tgamma,
+				af_tgamma, sizeof(af_tgamma)/sizeof(af_tgamma[0]), 1.0, true) && success;
     success = check_f_f<double>("tgammaf_u1", xtgammaf_u1, tlfloat_tgamma,
 				-10, 10, 0.002, 1.0, false) && success;
   }

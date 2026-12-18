@@ -4902,6 +4902,18 @@ void do_test() {
 
     fprintf(stderr, "tgammaf_u1 : ");
     for(d = -10;d < 10 && success;d += 0.002) checkAccuracy_f(mpfr_gamma, child_tgammaf_u1, d, 1.0);
+    for(d = -42;d < -10 && success;d += 0.02) {
+      float fd = (float)d;
+      if (floorf(fd) != fd) checkAccuracy_f(mpfr_gamma, child_tgammaf_u1, fd, 1.0);
+    }
+    for(i = 1;i <= 42 && success;i++) {
+      uint32_t pu = f2u(-(float)i);
+      for(j = -8;j <= 8 && success;j++) {
+	if (j == 0) continue;
+	float fd = u2f((uint32_t)((int64_t)pu + j));
+	if (fd < 0 && floorf(fd) != fd) checkAccuracy_f(mpfr_gamma, child_tgammaf_u1, fd, 1.0);
+      }
+    }
     showResult(success);
 
     //
