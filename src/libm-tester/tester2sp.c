@@ -1019,7 +1019,7 @@ int main(int argc,char **argv)
       mpfr_set_d(frx, d, GMP_RNDN);
       mpfr_gamma(frx, frx, GMP_RNDN);
 
-      double u0 = countULP2sp(t = xtgammaf_u1(d), frx);
+      double u0 = countULPsp(t = xtgammaf_u1(d), frx);
       double c = mpfr_get_d(frx, GMP_RNDN);
 
       if (xisnumber(c) || xisnumber(t)) {
