@@ -1747,6 +1747,16 @@ int main2(int argc, char **argv) {
       double start = u2f(f2u(0.25 * i)-20), end = u2f(f2u(0.25 * i)+20);
       for(double d = start;d <= end;d = u2f(f2u(d)+1)) v.push_back(d);
     }
+    static const float large_pi[] = {
+      8000000.0f, 8000000.5f, 8000001.0f, 8000001.5f,
+      8388607.0f, 8388607.5f, 8388608.0f, 8388609.0f, 8388610.0f,
+      9999999.0f, 10000000.0f, 10000001.0f,
+      16777214.0f, 16777215.0f, 16777216.0f, 16777218.0f, 33554432.0f, FLT_MAX
+    };
+    for(float x : large_pi) {
+      v.push_back(x);
+      v.push_back(-x);
+    }
 
     cout << "sinpif_u05" << endl;
     success = check_f_f<double>("sinpif_u05", xsinpif_u05, tlfloat_sinpi,
