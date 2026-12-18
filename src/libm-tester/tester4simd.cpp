@@ -1411,6 +1411,14 @@ int main2(int argc, char **argv) {
   cout << "atanh" << endl;
   success = check_d_d<tlfloat_quad>("atanh", xatanh, tlfloat_atanhq,
 				    ad, sizeof(ad)/sizeof(ad[0]), 1.0, true) && success;
+  {
+    const double atanh_small[] = {
+      8e-17, -8e-17, 8.86991523241006423e-17, -8.86991523241006423e-17,
+      1e-16, -1e-16, 1e-15, -1e-15, 1e-10, -1e-10, 1e-9, -1e-9
+    };
+    success = check_d_d<tlfloat_quad>("atanh (small)", xatanh, tlfloat_atanhq,
+				      atanh_small, sizeof(atanh_small)/sizeof(atanh_small[0]), 0.55, true) && success;
+  }
   success = check_d_d<tlfloat_quad>("atanh", xatanh, tlfloat_atanhq,
 				    -10, 10, 0.002, 1.0, false) && success;
   success = check_d_d<tlfloat_quad>("atanh", xatanh, tlfloat_atanhq,
@@ -2178,6 +2186,14 @@ int main2(int argc, char **argv) {
   cout << "atanhf" << endl;
   success = check_f_f<double>("atanhf", xatanhf, tlfloat_atanh,
 			      af, sizeof(af)/sizeof(af[0]), 1.0, true) && success;
+  {
+    const float atanhf_small[] = {
+      5.948382764e-8f, -5.948382764e-8f, 6e-8f, -6e-8f,
+      1e-7f, -1e-7f, 1e-5f, -1e-5f, 1e-4f, -1e-4f
+    };
+    success = check_f_f<double>("atanhf (small)", xatanhf, tlfloat_atanh,
+				atanhf_small, sizeof(atanhf_small)/sizeof(atanhf_small[0]), 1.0, true) && success;
+  }
   success = check_f_f<double>("atanhf", xatanhf, tlfloat_atanh,
 			      -10, 10, 0.002, 1.0, false) && success;
   success = check_f_f<double>("atanhf", xatanhf, tlfloat_atanh,
